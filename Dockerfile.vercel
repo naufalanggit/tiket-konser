@@ -1,0 +1,7 @@
+FROM golang:1.26-bookworm
+RUN apt-get update && apt-get install -y gnucobol && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY . .
+RUN cobc -x -free -o transaksi cobol/transaksi.cob && go build -o server .
+ENV PORT=8080
+CMD ["sh", "-c", "mkdir -p /tmp/app/data && cp -r /app/transaksi /app/server /app/templates /tmp/app/ && cd /tmp/app && ([ -f data/konser.dat ] || ./transaksi INIT) && exec ./server"]
