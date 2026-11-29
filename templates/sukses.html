@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pembelian Berhasil</title>
+{{template "css"}}
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/">Tiket<b>Konser</b></a>
+  <a class="link" href="/laporan">Laporan penjualan</a>
+</nav>
+<div class="wrap narrow">
+  <h1 class="title">🎉 Pembelian berhasil</h1>
+  <div class="ticket">
+    <div class="t-top">
+      <div class="t-label">Atas nama</div>
+      <div class="t-val">{{.Nama}}</div>
+      <div class="t-meta">
+        <div><div class="t-label">Jumlah</div><div class="t-val">{{.Jumlah}} tiket</div></div>
+        <div><div class="t-label">Total bayar</div><div class="t-val">{{rupiah .Total}}</div></div>
+      </div>
+    </div>
+    <div class="t-cut"></div>
+    <div class="t-bottom">
+      <div class="t-label">Kode tiket</div>
+      <div class="code">{{.Kode}}</div>
+      <div class="verif {{if .Valid}}ok{{else}}bad{{end}}">{{if .Valid}}✔ Kode valid (diverifikasi modul C){{else}}✖ Kode tidak valid{{end}}</div>
+    </div>
+  </div>
+  <a class="btn" href="/">Pesan lagi</a>
+</div>
+</body>
+</html>

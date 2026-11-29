@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TiketKonser</title>
+{{template "css"}}
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/">Tiket<b>Konser</b></a>
+  <a class="link" href="/laporan">Laporan penjualan</a>
+</nav>
+<div class="wrap">
+  <header class="hero">
+    <h1>Pesan tiket <span>konser favoritmu</span></h1>
+    <p>Pilih konser, isi nama, dan kode tiketmu langsung keluar.</p>
+  </header>
+  {{if .Error}}<div class="err">{{.Error}}</div>{{end}}
+  <div class="grid">
+    {{range .Konser}}
+    <div class="card">
+      <div class="banner">🎤</div>
+      <div class="body">
+        <h3>{{.Nama}}</h3>
+        <div class="price">{{rupiah .Harga}} <small>/ tiket</small></div>
+        {{if eq .Stok 0}}<span class="badge out">Habis</span>
+        {{else if le .Stok 20}}<span class="badge low">Hampir habis, sisa {{.Stok}}</span>
+        {{else}}<span class="badge">Sisa {{.Stok}} tiket</span>{{end}}
+        <form method="POST" action="/beli" data-harga="{{.Harga}}">
+          <input type="hidden" name="konser_id" value="{{.ID}}">
+          <input name="nama" placeholder="Nama pembeli" required maxlength="40">
+          <div class="row">
+            <input type="number" name="jumlah" value="1" min="1" max="{{.Stok}}" required>
+            <button type="submit" {{if eq .Stok 0}}disabled{{end}}>Beli tiket</button>
+          </div>
+          <div class="est">Total: <b class="total">{{rupiah .Harga}}</b></div>
+        </form>
+      </div>
+    </div>
+    {{end}}
+  </div>
+</div>
+<script>
+document.querySelectorAll("form[data-harga]").forEach(function (f) {
+  var harga = parseInt(f.dataset.harga, 10);
+  var qty = f.querySelector("input[name=jumlah]");
+  var out = f.querySelector(".total");
+  qty.addEventListener("input", function () {
+    var n = parseInt(qty.value, 10) || 0;
+    out.textContent = "Rp " + (harga * n).toLocaleString("id-ID");
+  });
+});
+</script>
+</body>
+</html>

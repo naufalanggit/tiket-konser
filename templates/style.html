@@ -1,0 +1,61 @@
+{{define "css"}}
+<style>
+:root{--bg:#0e0f1f;--panel:#17182f;--line:#2a2c4d;--text:#eef0ff;--muted:#9a9ec6;--a:#ff4f8b;--b:#7c5cff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.5rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,15,31,.92)}
+.logo{font-weight:800;font-size:1.2rem;text-decoration:none;color:var(--text)}
+.logo b{color:var(--a)}
+.nav a.link{color:var(--muted);text-decoration:none;font-size:.95rem}
+.nav a.link:hover{color:var(--text)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 1.25rem 3rem}
+.narrow{max-width:520px}
+.hero{text-align:center;padding:3rem 1rem 2rem}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);margin:0 0 .5rem;line-height:1.1}
+.hero h1 span{background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin:0}
+.title{margin:2rem 0 1rem}
+.err{background:#3a1226;border:1px solid #7a2147;color:#ffb3cd;padding:.8rem 1rem;border-radius:12px;margin-bottom:1.25rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.banner{height:110px;display:flex;align-items:flex-end;padding:1rem;font-size:2.2rem}
+.card:nth-child(3n+1) .banner{background:linear-gradient(135deg,#ff4f8b,#7c5cff)}
+.card:nth-child(3n+2) .banner{background:linear-gradient(135deg,#00c6a7,#1e4d92)}
+.card:nth-child(3n) .banner{background:linear-gradient(135deg,#f9a826,#ff4f8b)}
+.body{padding:1.1rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.body h3{margin:0;font-size:1.15rem}
+.price{font-size:1.3rem;font-weight:700}
+.price small{color:var(--muted);font-weight:400;font-size:.85rem}
+.badge{display:inline-block;font-size:.78rem;padding:.2rem .6rem;border-radius:999px;background:#1f3b34;color:#6ff0c6;align-self:flex-start}
+.badge.low{background:#4a3414;color:#ffc66b}
+.badge.out{background:#4a1a22;color:#ff8a9b}
+form{display:flex;flex-direction:column;gap:.55rem;margin-top:auto}
+input{width:100%;padding:.65rem .8rem;border-radius:10px;border:1px solid var(--line);background:#0f1026;color:var(--text);font-size:1rem}
+input:focus{outline:2px solid var(--b);border-color:transparent}
+.row{display:flex;gap:.55rem}
+.row input[type=number]{width:5.5rem;flex:none}
+button,.btn{display:inline-block;text-align:center;text-decoration:none;cursor:pointer;border:0;border-radius:10px;padding:.7rem 1rem;font-size:1rem;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--a),var(--b))}
+button:hover,.btn:hover{filter:brightness(1.1)}
+button:disabled{background:#33355a;color:#7f83ad;cursor:not-allowed}
+.est{font-size:.85rem;color:var(--muted)}
+.ticket{background:var(--panel);border:1px solid var(--line);border-radius:18px;margin-bottom:1.5rem;overflow:hidden}
+.t-top,.t-bottom{padding:1.25rem}
+.t-meta{display:flex;gap:2rem;margin-top:1rem;flex-wrap:wrap}
+.t-label{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+.t-val{font-size:1.15rem;font-weight:700}
+.t-cut{border-top:2px dashed var(--line)}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.5rem;font-weight:700;letter-spacing:.04em;margin:.3rem 0 .6rem;word-break:break-all}
+.verif{font-size:.9rem}
+.verif.ok{color:#6ff0c6}
+.verif.bad{color:#ff8a9b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1.5rem 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+.big{font-size:1.8rem;font-weight:800}
+.tablewrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+tr:last-child td{border-bottom:0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace}
+</style>
+{{end}}
