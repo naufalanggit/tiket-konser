@@ -9,15 +9,17 @@
 <body>
 <nav class="nav">
   <a class="logo" href="/">Tiket<b>Konser</b></a>
-  <a class="link" href="/laporan">Laporan penjualan</a>
+  <div class="links"><a class="link" href="/">Kembali</a></div>
 </nav>
 <div class="wrap narrow">
   <h1 class="title">🎉 Pembelian berhasil</h1>
   <div class="ticket">
     <div class="t-top">
-      <div class="t-label">Atas nama</div>
-      <div class="t-val">{{.Nama}}</div>
+      <div class="t-label">Konser</div>
+      <div class="t-val">{{.Konser}}</div>
+      <div class="meta">📅 {{.TanggalFmt}} &nbsp;·&nbsp; 📍 {{.Venue}}</div>
       <div class="t-meta">
+        <div><div class="t-label">Atas nama</div><div class="t-val">{{.Nama}}</div></div>
         <div><div class="t-label">Jumlah</div><div class="t-val">{{.Jumlah}} tiket</div></div>
         <div><div class="t-label">Total bayar</div><div class="t-val">{{rupiah .Total}}</div></div>
       </div>

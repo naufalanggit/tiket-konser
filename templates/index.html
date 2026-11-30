@@ -9,7 +9,11 @@
 <body>
 <nav class="nav">
   <a class="logo" href="/">Tiket<b>Konser</b></a>
-  <a class="link" href="/laporan">Laporan penjualan</a>
+  <div class="links">
+    <a class="link" href="#tersedia">Beli tiket</a>
+    <a class="link" href="#jadwal">Jadwal</a>
+    <a class="link" href="/admin">Admin</a>
+  </div>
 </nav>
 <div class="wrap">
   <header class="hero">
@@ -17,27 +21,45 @@
     <p>Pilih konser, isi nama, dan kode tiketmu langsung keluar.</p>
   </header>
   {{if .Error}}<div class="err">{{.Error}}</div>{{end}}
+
+  <h2 class="sec" id="tersedia">Tiket tersedia</h2>
   <div class="grid">
-    {{range .Konser}}
+    {{range .Tersedia}}
     <div class="card">
       <div class="banner">🎤</div>
       <div class="body">
         <h3>{{.Nama}}</h3>
+        <div class="meta">📅 {{.TanggalFmt}}<br>📍 {{.Venue}}</div>
         <div class="price">{{rupiah .Harga}} <small>/ tiket</small></div>
-        {{if eq .Stok 0}}<span class="badge out">Habis</span>
-        {{else if le .Stok 20}}<span class="badge low">Hampir habis, sisa {{.Stok}}</span>
+        {{if le .Stok 20}}<span class="badge low">Hampir habis, sisa {{.Stok}}</span>
         {{else}}<span class="badge">Sisa {{.Stok}} tiket</span>{{end}}
         <form method="POST" action="/beli" data-harga="{{.Harga}}">
           <input type="hidden" name="konser_id" value="{{.ID}}">
           <input name="nama" placeholder="Nama pembeli" required maxlength="40">
           <div class="row">
             <input type="number" name="jumlah" value="1" min="1" max="{{.Stok}}" required>
-            <button type="submit" {{if eq .Stok 0}}disabled{{end}}>Beli tiket</button>
+            <button type="submit">Beli tiket</button>
           </div>
           <div class="est">Total: <b class="total">{{rupiah .Harga}}</b></div>
         </form>
       </div>
     </div>
+    {{else}}
+    <p class="muted">Belum ada tiket yang tersedia saat ini.</p>
+    {{end}}
+  </div>
+
+  <h2 class="sec" id="jadwal">Jadwal konser mendatang</h2>
+  <div class="jadwal">
+    {{range .Jadwal}}
+    <div class="jrow">
+      <div><b>{{.TanggalFmt}}</b></div>
+      <div class="jinfo"><b>{{.Nama}}</b><span>📍 {{.Venue}}</span></div>
+      <div class="jprice">{{rupiah .Harga}}</div>
+      {{if eq .Stok 0}}<span class="badge out">Habis</span>{{else}}<span class="badge">Tersedia</span>{{end}}
+    </div>
+    {{else}}
+    <p class="muted">Belum ada jadwal konser.</p>
     {{end}}
   </div>
 </div>

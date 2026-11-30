@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin - TiketKonser</title>
+{{template "css"}}
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/">Tiket<b>Konser</b> <span class="muted">admin</span></a>
+  <div class="links">
+    <a class="link" href="/">Lihat toko</a>
+    <a class="link" href="/admin/logout">Keluar</a>
+  </div>
+</nav>
+<div class="wrap">
+  <h1 class="title">Dashboard admin</h1>
+  {{if .Pesan}}<div class="notice">{{.Pesan}}</div>{{end}}
+  {{if .Error}}<div class="err">{{.Error}}</div>{{end}}
+
+  <div class="stats">
+    <div class="stat"><div class="t-label">Total pendapatan</div><div class="big">{{rupiah .Pendapatan}}</div></div>
+    <div class="stat"><div class="t-label">Tiket terjual</div><div class="big">{{.TotalTiket}}</div></div>
+    <div class="stat"><div class="t-label">Jumlah konser</div><div class="big">{{len .Konser}}</div></div>
+  </div>
+
+  <h2 class="sec">Penjualan per konser</h2>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Konser</th><th>Tanggal</th><th>Terjual</th><th>Sisa</th><th>Pendapatan</th></tr>
+      {{range .Konser}}
+      <tr>
+        <td>{{.Nama}}{{if not .Mendatang}} <span class="badge out">Lewat</span>{{end}}</td>
+        <td>{{.TanggalFmt}}</td>
+        <td>{{.Terjual}}</td>
+        <td>{{.Stok}}</td>
+        <td>{{rupiah .Pendapatan}}</td>
+      </tr>
+      {{else}}
+      <tr><td colspan="5">Belum ada konser.</td></tr>
+      {{end}}
+    </table>
+  </div>
+
+  <h2 class="sec">Tambah konser baru</h2>
+  <form class="erow" method="POST" action="/admin/tambah">
+    <label>Nama<input name="nama" required maxlength="30" placeholder="Nama konser"></label>
+    <label>Tanggal<input type="date" name="tanggal" required></label>
+    <label>Venue<input name="venue" maxlength="25" placeholder="Lokasi"></label>
+    <label>Harga (Rp)<input type="number" name="harga" min="1" required></label>
+    <label>Stok<input type="number" name="stok" min="0" value="100" required></label>
+    <button type="submit">Tambah</button>
+  </form>
+
+  <h2 class="sec">Edit info konser</h2>
+  {{range .Konser}}
+  <form class="erow" method="POST" action="/admin/ubah">
+    <input type="hidden" name="id" value="{{.ID}}">
+    <label>Nama<input name="nama" value="{{.Nama}}" required maxlength="30"></label>
+    <label>Tanggal<input type="date" name="tanggal" value="{{.Tanggal}}" required></label>
+    <label>Venue<input name="venue" value="{{.Venue}}" maxlength="25"></label>
+    <label>Harga (Rp)<input type="number" name="harga" value="{{.Harga}}" min="1" required></label>
+    <label>Stok<input type="number" name="stok" value="{{.Stok}}" min="0" required></label>
+    <button type="submit">Simpan</button>
+  </form>
+  {{end}}
+
+  <h2 class="sec">Riwayat transaksi</h2>
+  <div class="tablewrap">
+    <table>
+      <tr><th>Kode</th><th>Pembeli</th><th>Konser</th><th>Jumlah</th><th>Total</th></tr>
+      {{range .Transaksi}}
+      <tr>
+        <td><code>{{.Kode}}</code></td>
+        <td>{{.Nama}}</td>
+        <td>{{.Konser}}</td>
+        <td>{{.Jumlah}}</td>
+        <td>{{rupiah .Total}}</td>
+      </tr>
+      {{else}}
+      <tr><td colspan="5">Belum ada transaksi.</td></tr>
+      {{end}}
+    </table>
+  </div>
+</div>
+</body>
+</html>

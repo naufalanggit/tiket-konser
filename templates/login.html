@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login Admin</title>
+{{template "css"}}
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="/">Tiket<b>Konser</b></a>
+  <div class="links"><a class="link" href="/">Kembali ke toko</a></div>
+</nav>
+<div class="wrap login">
+  <h1 class="title">Login admin</h1>
+  {{if .Error}}<div class="err">{{.Error}}</div>{{end}}
+  <form method="POST" action="/admin/login" class="panel stack">
+    <label>Password
+      <input type="password" name="password" required autofocus>
+    </label>
+    <button type="submit">Masuk</button>
+  </form>
+</div>
+</body>
+</html>
