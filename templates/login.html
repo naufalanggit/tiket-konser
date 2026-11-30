@@ -3,15 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Login Admin</title>
+<title>Login Admin - GigsKuy</title>
 {{template "css"}}
 </head>
 <body>
-<nav class="nav">
-  <a class="logo" href="/">Tiket<b>Konser</b></a>
-  <div class="links"><a class="link" href="/">Kembali ke toko</a></div>
-</nav>
-<div class="wrap login">
+{{template "nav"}}
+<main class="wrap login">
   <h1 class="title">Login admin</h1>
   {{if .Error}}<div class="err">{{.Error}}</div>{{end}}
   <form method="POST" action="/admin/login" class="panel stack">
@@ -20,6 +17,7 @@
     </label>
     <button type="submit">Masuk</button>
   </form>
-</div>
+</main>
+{{template "footer"}}
 </body>
 </html>

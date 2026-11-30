@@ -3,57 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TiketKonser</title>
+<title>GigsKuy - Teman Tiket Konsermu</title>
 {{template "css"}}
 </head>
 <body>
-<nav class="nav">
-  <a class="logo" href="/">Tiket<b>Konser</b></a>
-  <div class="links">
-    <a class="link" href="#tersedia">Beli tiket</a>
-    <a class="link" href="#jadwal">Jadwal</a>
-    <a class="link" href="/admin">Admin</a>
-  </div>
-</nav>
-<div class="wrap">
-  <header class="hero">
-    <h1>Pesan tiket <span>konser favoritmu</span></h1>
-    <p>Pilih konser, isi nama, dan kode tiketmu langsung keluar.</p>
-  </header>
-  {{if .Error}}<div class="err">{{.Error}}</div>{{end}}
+{{template "nav"}}
 
-  <h2 class="sec" id="tersedia">Tiket tersedia</h2>
-  <div class="grid">
-    {{range .Tersedia}}
-    <div class="card">
-      <div class="banner">🎤</div>
-      <div class="body">
-        <h3>{{.Nama}}</h3>
-        <div class="meta">📅 {{.TanggalFmt}}<br>📍 {{.Venue}}</div>
-        <div class="price">{{rupiah .Harga}} <small>/ tiket</small></div>
-        {{if le .Stok 20}}<span class="badge low">Hampir habis, sisa {{.Stok}}</span>
-        {{else}}<span class="badge">Sisa {{.Stok}} tiket</span>{{end}}
-        <form method="POST" action="/beli" data-harga="{{.Harga}}">
-          <input type="hidden" name="konser_id" value="{{.ID}}">
-          <input name="nama" placeholder="Nama pembeli" required maxlength="40">
-          <div class="row">
-            <input type="number" name="jumlah" value="1" min="1" max="{{.Stok}}" required>
-            <button type="submit">Beli tiket</button>
-          </div>
-          <div class="est">Total: <b class="total">{{rupiah .Harga}}</b></div>
-        </form>
-      </div>
+<section class="carousel" id="top">
+  <div class="track" id="track">
+    <div class="slide"><img src="/static/hero.jpg" alt="GigsKuy - teman tiket konsermu"></div>
+    {{range $i, $k := .Jadwal}}{{if lt $i 4}}
+    <a class="slide promo" href="#jelajah">
+      <small>Konser mendatang</small>
+      <h2>{{$k.Nama}}</h2>
+      <p>📅 {{$k.TanggalFmt}} · 📍 {{$k.Venue}}</p>
+      <span class="cta">Lihat tiket</span>
+    </a>
+    {{end}}{{end}}
+  </div>
+  <button type="button" class="arrow l" id="prev" aria-label="Sebelumnya">‹</button>
+  <button type="button" class="arrow r" id="next" aria-label="Berikutnya">›</button>
+  <div class="dots" id="dots"></div>
+</section>
+
+<div class="container">
+  {{if .Error}}<div class="err" style="margin-top:1.5rem">{{.Error}}</div>{{end}}
+
+  <div class="sec-head" id="jelajah">
+    <h2>Rekomendasi Event</h2>
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="cari" placeholder="Cari konser..." autocomplete="off">
     </div>
+  </div>
+  <div class="reco" id="reco">
+    {{range .Tersedia}}
+    <article class="ev" data-nama="{{.Nama}}">
+      <div class="poster"><small>{{.TanggalFmt}}</small><strong>{{.Nama}}</strong></div>
+      <div class="ev-body">
+        <h3>{{.Nama}}</h3>
+        <div class="ev-meta">📅 {{.TanggalFmt}}</div>
+        <div class="ev-meta">📍 {{.Venue}}</div>
+        {{if le .Stok 20}}<span class="badge low">Hampir habis, sisa {{.Stok}}</span>{{end}}
+        <div class="ev-foot">
+          <div><span class="from">Mulai dari</span><b>{{rupiah .Harga}}</b></div>
+          <button type="button" class="buy" data-id="{{.ID}}" data-nama="{{.Nama}}" data-tgl="{{.TanggalFmt}}" data-venue="{{.Venue}}" data-harga="{{.Harga}}" data-stok="{{.Stok}}">Beli Tiket</button>
+        </div>
+      </div>
+    </article>
     {{else}}
-    <p class="muted">Belum ada tiket yang tersedia saat ini.</p>
+    <p class="muted" style="padding:1rem">Belum ada tiket yang tersedia saat ini.</p>
     {{end}}
   </div>
+  <p class="muted" id="kosong" hidden style="padding:.8rem 0">Konser tidak ditemukan.</p>
 
-  <h2 class="sec" id="jadwal">Jadwal konser mendatang</h2>
+  <div class="sec-head" id="jadwal"><h2>Jadwal Konser Mendatang</h2></div>
   <div class="jadwal">
     {{range .Jadwal}}
     <div class="jrow">
-      <div><b>{{.TanggalFmt}}</b></div>
+      <div class="tgl">{{.TanggalFmt}}</div>
       <div class="jinfo"><b>{{.Nama}}</b><span>📍 {{.Venue}}</span></div>
       <div class="jprice">{{rupiah .Harga}}</div>
       {{if eq .Stok 0}}<span class="badge out">Habis</span>{{else}}<span class="badge">Tersedia</span>{{end}}
@@ -62,17 +70,115 @@
     <p class="muted">Belum ada jadwal konser.</p>
     {{end}}
   </div>
+
+  <div class="sec-head" id="tentang"><h2>Kenapa GigsKuy?</h2></div>
+  <div class="tiles">
+    <div class="tile"><b>🎟️ Beli tanpa ribet</b><p>Pilih konser, isi nama, dan tiket langsung terbit.</p></div>
+    <div class="tile"><b>🔐 Kode tiket unik</b><p>Setiap tiket punya kode unik yang bisa divalidasi.</p></div>
+    <div class="tile"><b>📅 Jadwal selalu terbaru</b><p>Info konser diperbarui langsung oleh admin.</p></div>
+  </div>
+
+  <div class="sec-head" id="cara"><h2>Cara Beli Tiket</h2></div>
+  <ol class="steps">
+    <li><b>Pilih konser</b> di bagian Rekomendasi Event.</li>
+    <li>Klik <b>Beli Tiket</b>, lalu isi nama dan jumlah tiket.</li>
+    <li>Kode tiketmu langsung muncul setelah pembelian berhasil.</li>
+  </ol>
+
+  <div class="sec-head" id="faq"><h2>FAQ</h2></div>
+  <details><summary>Bagaimana cara membeli tiket?</summary><p>Klik Beli Tiket pada konser pilihanmu, isi nama dan jumlah tiket, lalu kode tiketmu langsung muncul.</p></details>
+  <details><summary>Apakah stok tiket terbatas?</summary><p>Ya, jumlah tiket tiap konser terbatas. Tiket yang hampir habis diberi tanda pada kartu konser.</p></details>
+  <details><summary>Apakah konser yang sudah lewat masih bisa dibeli?</summary><p>Tidak. Konser yang tanggalnya sudah lewat otomatis tidak ditampilkan dan tidak bisa dibeli.</p></details>
 </div>
+
+{{template "footer"}}
+
+<dialog id="dlg">
+  <form class="dlg-form" method="POST" action="/beli">
+    <button type="button" class="x" id="tutup" aria-label="Tutup">✕</button>
+    <h3 id="d-nama"></h3>
+    <div class="meta" id="d-info"></div>
+    <span class="badge" id="d-stok"></span>
+    <input type="hidden" name="konser_id" id="d-id">
+    <label>Nama pembeli<input name="nama" required maxlength="40"></label>
+    <label>Jumlah tiket<input type="number" name="jumlah" id="d-qty" value="1" min="1" required></label>
+    <div class="est">Total bayar: <b id="d-total"></b></div>
+    <button type="submit">Beli tiket</button>
+  </form>
+</dialog>
+
 <script>
-document.querySelectorAll("form[data-harga]").forEach(function (f) {
-  var harga = parseInt(f.dataset.harga, 10);
-  var qty = f.querySelector("input[name=jumlah]");
-  var out = f.querySelector(".total");
-  qty.addEventListener("input", function () {
-    var n = parseInt(qty.value, 10) || 0;
-    out.textContent = "Rp " + (harga * n).toLocaleString("id-ID");
+(function () {
+  // ----- Carousel -----
+  var track = document.getElementById("track");
+  var dotsEl = document.getElementById("dots");
+  var slides = [].slice.call(track.children);
+  var cur = 0, timer = null;
+  slides.forEach(function (_, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "dot"; b.setAttribute("aria-label", "Slide " + (i + 1));
+    b.addEventListener("click", function () { go(i); restart(); });
+    dotsEl.appendChild(b);
   });
-});
+  function mark() { [].forEach.call(dotsEl.children, function (d, i) { d.classList.toggle("on", i === cur); }); }
+  function go(i) {
+    cur = (i + slides.length) % slides.length;
+    var s = slides[cur];
+    track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.clientWidth) / 2, behavior: "smooth" });
+    mark();
+  }
+  track.addEventListener("scroll", function () {
+    var c = track.scrollLeft + track.clientWidth / 2, best = 0, bd = Infinity;
+    slides.forEach(function (s, i) {
+      var d = Math.abs(s.offsetLeft + s.clientWidth / 2 - c);
+      if (d < bd) { bd = d; best = i; }
+    });
+    if (best !== cur) { cur = best; mark(); }
+  });
+  function restart() {
+    clearInterval(timer);
+    if (slides.length > 1) timer = setInterval(function () { go(cur + 1); }, 5000);
+  }
+  document.getElementById("prev").addEventListener("click", function () { go(cur - 1); restart(); });
+  document.getElementById("next").addEventListener("click", function () { go(cur + 1); restart(); });
+  restart(); mark();
+
+  // ----- Cari konser -----
+  var cari = document.getElementById("cari");
+  cari.addEventListener("input", function () {
+    var q = cari.value.trim().toLowerCase(), ada = 0;
+    document.querySelectorAll("#reco .ev").forEach(function (el) {
+      var cocok = el.dataset.nama.toLowerCase().indexOf(q) !== -1;
+      el.hidden = !cocok;
+      if (cocok) ada++;
+    });
+    document.getElementById("kosong").hidden = ada !== 0;
+  });
+
+  // ----- Popup beli tiket -----
+  var dlg = document.getElementById("dlg");
+  var qty = document.getElementById("d-qty");
+  var total = document.getElementById("d-total");
+  var harga = 0;
+  function rp(n) { return "Rp " + n.toLocaleString("id-ID"); }
+  function hitung() { total.textContent = rp(harga * (parseInt(qty.value, 10) || 0)); }
+  document.querySelectorAll(".buy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      harga = parseInt(b.dataset.harga, 10);
+      document.getElementById("d-id").value = b.dataset.id;
+      document.getElementById("d-nama").textContent = b.dataset.nama;
+      document.getElementById("d-info").textContent = b.dataset.tgl + " · " + b.dataset.venue;
+      document.getElementById("d-stok").textContent = "Sisa " + b.dataset.stok + " tiket";
+      qty.value = 1;
+      qty.max = b.dataset.stok;
+      hitung();
+      dlg.showModal();
+    });
+  });
+  qty.addEventListener("input", hitung);
+  document.getElementById("tutup").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+})();
 </script>
 </body>
 </html>
